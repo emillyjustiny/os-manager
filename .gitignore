@@ -1,0 +1,9 @@
+vendor/
+uploads/
+public/uploads/
+.vscode/
+.env
+*.log
+composer.phar
+Thumbs.db
+.DS_Store

@@ -1,0 +1,45 @@
+OS Manager Black — organização de pastas
+=========================================
+
+Raiz do projeto (os_manager/)
+-----------------------------
+  index.php          Redireciona para o painel (logado) ou login
+  index.html         Landing institucional (links para public/auth/login.php)
+  schema.sql         Esquema SQL de referência
+
+config/
+  paths.php          URL base de public/ e funções public_url() / public_absolute_url()
+  db.php             Conexão PDO, criação de tabelas, getDB()
+  auth.php           Sessão, perfis, redirects de login
+
+includes/
+  functions.php      Helpers (datas, uploads em uploads/, redirects, estatísticas)
+
+public/              Document root da aplicação (Apache aponta aqui ou via subpasta)
+  index.php          Dashboard
+  signature_handler.php   API de assinaturas (JSON)
+
+  assets/
+    css/style.css    Estilo principal do painel
+    logo-osmanager.svg
+
+  auth/
+    login.php, register.php, logout.php
+
+  os/
+    os_list.php, os_view.php, os_save.php
+    os_delete.php, os_delete_image.php   (respostas JSON)
+    request_os.php                     (formulário público de solicitação)
+
+  admin/
+    admin.php e endpoints admin_*.php  (JSON para ações do painel admin)
+
+  export/
+    export_csv.php, export_pdf.php
+
+uploads/             Criado em tempo de execução (imagens por OS: uploads/os_<id>/)
+
+Convenção de URLs
+-----------------
+Rotas PHP são relativas à pasta public/. Ex.: painel em /.../public/index.php,
+login em /.../public/auth/login.php, lista de OS em /.../public/os/os_list.php.
